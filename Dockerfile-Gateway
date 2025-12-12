@@ -1,0 +1,28 @@
+# ============================================================================
+# Dockerfile-Gateway
+# Multi-stage build для .NET 6
+# ============================================================================
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+
+COPY ["APIGateway/APIGateway.csproj", "APIGateway/"]
+RUN dotnet restore "APIGateway/APIGateway.csproj"
+
+COPY . .
+WORKDIR "/src/APIGateway"
+RUN dotnet build "APIGateway.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "APIGateway.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS runtime
+WORKDIR /app
+COPY --from=publish /app/publish .
+
+EXPOSE 5100
+
+#HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+#    CMD dotnet /app/APIGateway.dll || exit 1
+
+ENTRYPOINT ["dotnet", "APIGateway.dll"]

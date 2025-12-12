@@ -1,0 +1,29 @@
+﻿<Properties StartupConfiguration="{1EAC506E-C268-4CC2-A5D6-6E5E7474C4D1}|Default">
+  <MonoDevelop.Ide.Workbench ActiveDocument="Controllers/FileStoringController.cs">
+    <Files>
+      <File FileName="Program.cs" Line="71" Column="1" />
+      <File FileName="Controllers/FileStoringController.cs" Line="1" Column="1" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="FileStoringService" expanded="True">
+            <Node name="FileStoringService" expanded="True">
+              <Node name="Controllers" expanded="True" />
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+      <Pad Id="MonoDevelop.Debugger.WatchPad">
+        <State />
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.ItemProperties.FileStoringService PreferredExecutionTarget="/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app" />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+</Properties>

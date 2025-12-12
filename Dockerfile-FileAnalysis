@@ -1,0 +1,32 @@
+# ============================================================================
+# Dockerfile-FileAnalysis
+# Multi-stage build для .NET 6
+# ============================================================================
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+
+COPY ["FileAnalysisService/FileAnalysisService.csproj", "FileAnalysisService/"]
+RUN dotnet restore "FileAnalysisService/FileAnalysisService.csproj"
+
+COPY . .
+WORKDIR "/src/FileAnalysisService"
+RUN dotnet build "FileAnalysisService.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "FileAnalysisService.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS runtime
+WORKDIR /app
+
+# Создать директорию для данных
+RUN mkdir -p /app/data
+
+COPY --from=publish /app/publish .
+
+EXPOSE 5102
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+   CMD curl -f http://localhost:5102/api/health || exit 1
+
+ENTRYPOINT ["dotnet", "FileAnalysisService.dll"]

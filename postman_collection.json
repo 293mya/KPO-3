@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "Plagiarism Checker API",
+    "description": "Коллекция для тестирования микросервисной архитектуры",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System Health",
+      "item": [
+        {
+          "name": "Check Gateway Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "Check File Storing Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5101/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5101",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Check File Analysis Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5102/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5102",
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Works Management",
+      "item": [
+        {
+          "name": "Submit Work",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"STU001\",\n  \"studentName\": \"Иван Петров\",\n  \"assignmentId\": \"ASS001\",\n  \"assignmentName\": \"Курсовая работа\",\n  \"content\": \"Объектно-ориентированное программирование это парадигма создания программ основанная на представлении программы как совокупности взаимодействующих объектов. ООП позволяет создавать более структурированный и переиспользуемый код.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5100/api/works/submit",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "works", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Submit Work 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"STU002\",\n  \"studentName\": \"Петр Сидоров\",\n  \"assignmentId\": \"ASS001\",\n  \"assignmentName\": \"Курсовая работа\",\n  \"content\": \"Объектно-ориентированное программирование это парадигма создания программ основанная на представлении программы как совокупности взаимодействующих объектов. ООП позволяет создавать более структурированный и переиспользуемый код. Это способ организации кода.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5100/api/works/submit",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "works", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Get Work",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5101/api/works/{{workId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "works", "{{workId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analysis",
+      "item": [
+        {
+          "name": "Get Analysis Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/api/analysis/{{analysisId}}/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "analysis", "{{analysisId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Work Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/api/works/{{workId}}/reports",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "works", "{{workId}}", "reports"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Get Word Cloud",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/api/reports/{{workId}}/word-cloud",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "reports", "{{workId}}", "word-cloud"]
+            }
+          }
+        },
+        {
+          "name": "Get Assignment Reports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5100/api/reports/assignment/ASS001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5100",
+              "path": ["api", "reports", "assignment", "ASS001"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "workId",
+      "value": ""
+    },
+    {
+      "key": "analysisId",
+      "value": ""
+    }
+  ]
+}

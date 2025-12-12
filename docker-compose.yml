@@ -1,0 +1,98 @@
+# ============================================================================
+# docker-compose.yml
+# Оркестрация трех микросервисов
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # ========================================================================
+  # API Gateway Service
+  # ========================================================================
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile-Gateway
+    container_name: plagiarism-checker-gateway
+    ports:
+      - "5100:5100"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:5100
+    networks:
+      - plagiarism-network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ========================================================================
+  # File Storing Service
+  # ========================================================================
+  file-storing:
+    build:
+      context: .
+      dockerfile: Dockerfile-FileStoring
+    container_name: plagiarism-checker-file-storing
+    ports:
+      - "5101:5101"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:5101
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/works.db
+    volumes:
+      - file-storing-data:/app/data
+      - file-uploads:/app/uploads
+    networks:
+      - plagiarism-network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ========================================================================
+  # File Analysis Service
+  # ========================================================================
+  file-analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile-FileAnalysis
+    container_name: plagiarism-checker-file-analysis
+    ports:
+      - "5102:5102"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:5102
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/analysis.db
+    volumes:
+      - file-analysis-data:/app/data
+    networks:
+      - plagiarism-network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ============================================================================
+# Networks
+# ============================================================================
+networks:
+  plagiarism-network:
+    driver: bridge
+
+# ============================================================================
+# Volumes для персистентности данных
+# ============================================================================
+volumes:
+  file-storing-data:
+    driver: local
+  file-analysis-data:
+    driver: local
+  file-uploads:
+    driver: local

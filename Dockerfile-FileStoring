@@ -1,0 +1,35 @@
+# ============================================================================
+# Dockerfile-FileStoring
+# Multi-stage build для .NET 6
+# ============================================================================
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+
+COPY ["FileStoringService/FileStoringService.csproj", "FileStoringService/"]
+RUN dotnet restore "FileStoringService/FileStoringService.csproj"
+
+COPY . .
+WORKDIR "/src/FileStoringService"
+RUN dotnet build "FileStoringService.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "FileStoringService.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS runtime
+WORKDIR /app
+
+# Создать директории для данных и файлов
+RUN mkdir -p /app/data /app/uploads
+
+COPY --from=publish /app/publish .
+
+EXPOSE 5101
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:5101/api/health || exit 1
+
+ENTRYPOINT ["dotnet", "FileStoringService.dll"]
+
+
+

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1706.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIGateway", "APIGateway.csproj", "{197DA124-51FC-492F-8717-BF9C7D7E283D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{197DA124-51FC-492F-8717-BF9C7D7E283D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{197DA124-51FC-492F-8717-BF9C7D7E283D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{197DA124-51FC-492F-8717-BF9C7D7E283D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{197DA124-51FC-492F-8717-BF9C7D7E283D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8A55C62C-4CAF-451C-9727-EC53BF159982}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "dgSpecHash": "tgyMj3ImsXowrvRH8VuVQMCOCdjSQ6FO01nKBoQPmAA5kRneJGOmrG656zagAprLOqgGf8Y+/SRA86Gt3bsaLw==",
+  "success": true,
+  "projectFilePath": "/Users/mayar/Library/CloudStorage/GoogleDrive-mrbnvch@gmail.com/Мой диск/study/KPO/home3-plagiarism-checker/APIGateway/APIGateway.csproj",
+  "expectedPackageFiles": [
+    "/Users/mayar/.nuget/packages/microsoft.extensions.apidescription.server/6.0.5/microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/microsoft.openapi/1.2.3/microsoft.openapi.1.2.3.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/swashbuckle.aspnetcore/6.5.0/swashbuckle.aspnetcore.6.5.0.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/swashbuckle.aspnetcore.swagger/6.5.0/swashbuckle.aspnetcore.swagger.6.5.0.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/swashbuckle.aspnetcore.swaggergen/6.5.0/swashbuckle.aspnetcore.swaggergen.6.5.0.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/swashbuckle.aspnetcore.swaggerui/6.5.0/swashbuckle.aspnetcore.swaggerui.6.5.0.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/microsoft.aspnetcore.app.ref/6.0.31/microsoft.aspnetcore.app.ref.6.0.31.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/microsoft.netcore.app.host.osx-arm64/6.0.31/microsoft.netcore.app.host.osx-arm64.6.0.31.nupkg.sha512",
+    "/Users/mayar/.nuget/packages/microsoft.netcore.app.ref/6.0.31/microsoft.netcore.app.ref.6.0.31.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "APIGateway зависит от Swashbuckle.AspNetCore (>= 6.4.3), но Swashbuckle.AspNetCore 6.4.3 не найден. Использовано наилучшее приближенное соответствие Swashbuckle.AspNetCore 6.5.0.",
+      "libraryId": "Swashbuckle.AspNetCore",
+      "targetGraphs": [
+        "net6.0"
+      ]
+    },
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "APIGateway зависит от Swashbuckle.AspNetCore.SwaggerGen (>= 6.4.3), но Swashbuckle.AspNetCore.SwaggerGen 6.4.3 не найден. Использовано наилучшее приближенное соответствие Swashbuckle.AspNetCore.SwaggerGen 6.5.0.",
+      "libraryId": "Swashbuckle.AspNetCore.SwaggerGen",
+      "targetGraphs": [
+        "net6.0"
+      ]
+    },
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "APIGateway зависит от Swashbuckle.AspNetCore.SwaggerUI (>= 6.4.3), но Swashbuckle.AspNetCore.SwaggerUI 6.4.3 не найден. Использовано наилучшее приближенное соответствие Swashbuckle.AspNetCore.SwaggerUI 6.5.0.",
+      "libraryId": "Swashbuckle.AspNetCore.SwaggerUI",
+      "targetGraphs": [
+        "net6.0"
+      ]
+    }
+  ]
+}
